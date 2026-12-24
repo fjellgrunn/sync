@@ -1,0 +1,43 @@
+{
+  "name": "@fjell/sync",
+  "version": "0.1.0-alpha.1",
+  "description": "Reconcile disconnected edits with authoritative revisions and explicit conflicts.",
+  "license": "Apache-2.0",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fjellgrunn/sync.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "docs",
+    "fixtures",
+    "examples",
+    "AGENTS.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "example": "node examples/demo.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "@types/node": "22.20.8"
+  },
+  "dependencies": {
+    "@fjell/schema": "https://codeload.github.com/fjellgrunn/schema/tar.gz/2c44e0416a400afb09816e3c964288b87b565a98"
+  }
+}
