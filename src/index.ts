@@ -110,6 +110,87 @@ export function start(d: Domain, scope: string, raw: unknown): State {
     receipts: [],
   };
 }
+/** Check the private, append-only receipt journal before trusting a replay. */
+function journal(d: Domain, s: State, views: Record<string, string[]>) {
+  const seen = new Set<string>();
+  let revision = 1;
+  const confirmed = new Map<string, Scalar>(),
+    witnessed = new Set<string>();
+  for (const r of s.receipts) {
+    check(exact(r, ["actor", "edit", "outcome"]) && token(r.actor), "STATE");
+    const e = r.edit,
+      o = r.outcome;
+    check(
+      exact(e, [...base, "id", "key", "view", "changes"]) &&
+        e.format === "fjell.edit/1" &&
+        token(e.id) &&
+        valid(e.revision) &&
+        e.revision <= revision &&
+        e.domain === s.domain &&
+        e.scope === s.scope &&
+        e.version === s.version &&
+        typeof e.view === "string" &&
+        Object.hasOwn(views, e.view) &&
+        object(e.changes),
+      "STATE",
+    );
+    const op = JSON.stringify([r.actor, e.id]);
+    check(!seen.has(op), "STATE");
+    seen.add(op);
+    try {
+      check(identity(e.key) === identity(s.record.key), "STATE");
+      patch(d, s.record, e.changes, views[e.view]!);
+    } catch {
+      throw new SyncError("STATE");
+    }
+    check(
+      exact(o, ["status", "revision", "conflicts", "invalidated"]) &&
+        fields(o.conflicts, Object.keys(e.changes)) &&
+        fields(o.invalidated, Object.keys(views)),
+      "STATE",
+    );
+    if (o.status === "applied") {
+      check(!o.conflicts.length && o.invalidated.includes(e.view), "STATE");
+      revision++;
+    } else {
+      check(
+        !o.invalidated.length &&
+          ((o.status === "conflict" &&
+            o.conflicts.length > 0 &&
+            e.revision < revision) ||
+            (o.status === "unchanged" && !o.conflicts.length)),
+        "STATE",
+      );
+    }
+    if (o.status !== "conflict") {
+      for (const [field, value] of Object.entries(e.changes)) {
+        const marker = s.changed[field]!;
+        if (o.status === "unchanged") {
+          check(
+            !confirmed.has(field) || confirmed.get(field) === value,
+            "STATE",
+          );
+        } else {
+          if (confirmed.has(field) && confirmed.get(field) !== value)
+            check(marker >= revision, "STATE");
+          if (marker === revision) witnessed.add(field);
+        }
+        confirmed.set(field, value);
+      }
+    }
+    check(o.revision === revision, "STATE");
+  }
+  check(
+    s.revision === revision &&
+      (revision === 1 || Object.values(s.changed).includes(revision)),
+    "STATE",
+  );
+  for (const [field, marker] of Object.entries(s.changed))
+    check(marker === 1 || witnessed.has(field), "STATE");
+  for (const [field, value] of confirmed)
+    check(s.record[field] === value, "STATE");
+}
+
 function authorize(d: Domain, s: State, g: Grant) {
   check(
     exact(s, [...base, "record", "changed", "receipts"]) &&
@@ -150,7 +231,8 @@ function authorize(d: Domain, s: State, g: Grant) {
 }
 /** Only this projection belongs on the client. Grants remain server-side. */
 export function checkout(d: Domain, s: State, g: Grant): Checkout {
-  authorize(d, s, g);
+  const kind = authorize(d, s, g);
+  journal(d, s, kind.views);
   return {
     format: "fjell.checkout/1",
     ...context(s),
@@ -222,8 +304,10 @@ export function reconcile(
   check(fields.length && fields.every((f) => g.writable.includes(f)), "SCOPE");
   const candidate = patch(d, s.record, request.changes, g.writable);
   const prior = s.receipts.find(
-    (r) => r.actor === g.actor && r.edit.id === request.id,
+    (r) => r?.actor === g.actor && r.edit?.id === request.id,
   );
+  check(prior || s.receipts.length < 4096, "CAPACITY");
+  journal(d, s, kind.views);
   if (prior) {
     check(sameEdit(prior.edit, request), "REUSED");
     return {
@@ -232,7 +316,6 @@ export function reconcile(
       replayed: true,
     };
   }
-  check(s.receipts.length < 4096, "CAPACITY");
   const conflicts = fields.filter((f) => {
     if (g.mode !== "disjoint") return request.revision !== s.revision;
     const guards = [

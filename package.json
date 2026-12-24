@@ -1,6 +1,6 @@
 {
   "name": "@fjell/sync",
-  "version": "0.1.0-alpha.1",
+  "version": "0.1.0",
   "description": "Reconcile disconnected edits with authoritative revisions and explicit conflicts.",
   "license": "Apache-2.0",
   "private": true,
@@ -38,6 +38,6 @@
     "@types/node": "22.20.8"
   },
   "dependencies": {
-    "@fjell/schema": "https://codeload.github.com/fjellgrunn/schema/tar.gz/2c44e0416a400afb09816e3c964288b87b565a98"
+    "@fjell/schema": "https://codeload.github.com/fjellgrunn/schema/tar.gz/b73c7a57dffb9bb2b226257810a33ebb00d64fea"
   }
 }

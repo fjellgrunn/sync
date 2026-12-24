@@ -137,3 +137,70 @@ test("explicit guard couples balance and currency without exposing category", ()
   a.equal(conflict.next.record.category, "books");
   a.equal(conflict.next.record.amountMinor, -1250);
 });
+
+test("reject partial or inconsistent saved receipts before replaying a reply", () => {
+  const accepted = reconcile(d, s, req, grant, at).next;
+  for (const change of [
+    (state) => state.receipts.splice(0),
+    (state) => state.receipts.push(structuredClone(state.receipts[0])),
+    (state) => {
+      state.receipts[0].outcome.revision = 10;
+    },
+    (state) => {
+      state.receipts[0].outcome.unrelated = "extra data";
+    },
+    (state) => {
+      state.receipts[0].edit.key.pk = 1;
+    },
+    (state) => {
+      state.receipts[0].outcome.conflicts = ["shirt"];
+    },
+    (state) => {
+      state.receipts[0].outcome.invalidated = ["unknown"];
+    },
+    (state) => {
+      state.receipts[0].edit.changes = { shirt: 100 };
+    },
+    (state) => {
+      state.receipts[0].edit.changes = { shirt: 12 };
+    },
+    (state) => {
+      state.changed.shirt = 1;
+    },
+    (state) => {
+      state.receipts[0] = null;
+    },
+  ]) {
+    const damaged = structuredClone(accepted);
+    change(damaged);
+    a.throws(() => reconcile(d, damaged, req, grant, at), { code: "STATE" });
+    a.throws(() => checkout(d, damaged, grant), { code: "STATE" });
+  }
+  a.equal(reconcile(d, accepted, req, grant, at).replayed, true);
+});
+test("an actor's operation ID is independent of other actors", () => {
+  const first = reconcile(d, s, req, grant, at).next;
+  const other = { ...grant, actor: "coach-2" };
+  const next = reconcile(d, first, req, other, at);
+  a.equal(next.replayed, false);
+  a.equal(next.outcome.status, "conflict");
+  a.equal(reconcile(d, next.next, req, grant, at).outcome.status, "applied");
+  a.equal(reconcile(d, next.next, req, other, at).outcome.status, "conflict");
+});
+
+test("a full valid journal permits only replay of an already recorded operation", () => {
+  const seed = edit(copy, "seed", { shirt: record.shirt });
+  const receipt = reconcile(d, s, seed, grant, at).next.receipts[0];
+  const full = {
+    ...s,
+    receipts: Array.from({ length: 4096 }, (_, i) => ({
+      ...receipt,
+      edit: { ...seed, id: "id-" + i },
+    })),
+  };
+  a.equal(
+    reconcile(d, full, { ...seed, id: "id-4095" }, grant, at).replayed,
+    true,
+  );
+  a.throws(() => reconcile(d, full, req, grant, at), { code: "CAPACITY" });
+});
