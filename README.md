@@ -1,4 +1,10 @@
+[![Fjell Sync · TypeScript. Reconcile offline changes.](https://raw.githubusercontent.com/fjellgrunn/.github/852d51c72c2be6148576036a765d66b113c54f45/art/sync.jpg)](https://getfjell.com/sync.html?language=typescript)
+
+[Field guide](https://getfjell.com/sync.html?language=typescript) · [Diagram](https://getfjell.com/diagrams.html?language=typescript#flow-sync) · [Connections](https://getfjell.com/architecture.html?language=typescript#part-sync) · [Playbook](https://github.com/fjellgrunn/sync/blob/df4181e4dbfc80c2eb192cc0e66774dade368020/docs/playbooks.md) · [For agents](https://getfjell.com/agents.html)
+
 # Fjell Sync · TypeScript
+
+> Reconcile offline edits. Replay a successful change once, then submit a competing change at the old revision.
 
 Let a disconnected device edit a projection without replacing a full record.
 A server rechecks the grant, chooses the revision, rejects stale changes and
