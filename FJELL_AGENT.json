@@ -35,11 +35,11 @@
   },
   "evidence": {
     "repository": "https://github.com/fjellgrunn/sync",
-    "revision": "40da49ddddf7f829dca7979eb778840e582db5b7",
+    "revision": "d539e65c65d823cfba84e0256b13121c1e1523e4",
     "referenceVersion": "0.2.0",
     "path": "tests/reconcile.test.mjs",
     "sha256": "a38adf07e692fa0a5d9b58dba1877a228fd750bed8d84f6160a29e91db14ab25",
-    "url": "https://github.com/fjellgrunn/sync/blob/40da49ddddf7f829dca7979eb778840e582db5b7/tests/reconcile.test.mjs",
+    "url": "https://github.com/fjellgrunn/sync/blob/d539e65c65d823cfba84e0256b13121c1e1523e4/tests/reconcile.test.mjs",
     "requirements": "Use a clean source checkout with Node.js 22.14+ or 24. Review the scripts and lockfile first.",
     "sourceCommands": [
       "npm ci",
