@@ -1,4 +1,4 @@
-# Using @fjell/sync 0.1.0 with an agent
+# Using @fjell/sync 0.2.0 with an agent
 
 A disconnected client edits what it saw. The authority must decide whether a grant and a base revision are still current.
 
@@ -38,3 +38,7 @@ silently fill in missing fields or treat an unsupported guarantee as available.
 ```sh
 npm ci && npm test && npm run example && npm pack --dry-run
 ```
+
+## Build 84 consumer
+
+See the [scoped read playbook](docs/failed-tests.md) for the independent `failedTests` and `frontier` functions. Only combine authenticated disjoint partitions. Run `node examples/cut.mjs < fixtures/build84.jsonl` after building. The fourth answer must retain count 2 and withdraw IDs until the final detail arrives.

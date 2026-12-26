@@ -1,4 +1,4 @@
-# Offline edits in TypeScript · @fjell/sync 0.1.0
+# Offline edits in TypeScript · @fjell/sync 0.2.0
 
 A disconnected client edits what it saw. The authority must decide whether a grant and a base revision are still current.
 
@@ -35,3 +35,7 @@ In a project-aware coding tool such as Claude Code, point to the exact installed
 > Read the installed @fjell/sync manifest and FJELL_AGENT.json or the attached copies. State the revision and one reason to skip this dependency. Check out a permitted view. Queue one identified edit. Deliver it twice to the authority, then replay a different edit from the original base. First propose a failing check. Revoke the grant before delivery or advance the authoritative revision. A stale or disallowed change must not overwrite the newer value. Use only synthetic data. Ask before any external write or new service. Separate predictions from tests you actually ran. Show operation IDs, base and result revisions, and the number of committed effects. Keep actual user payloads out of the report.
 
 [Read the machine contract](../FJELL_AGENT.json) · [Open the workflow](SKILL.md)
+
+## Build 84 consumer
+
+See the [scoped read playbook](../docs/failed-tests.md) for the independent `failedTests` and `frontier` functions. Only combine authenticated disjoint partitions. Run `node examples/cut.mjs < fixtures/build84.jsonl` after building. The fourth answer must retain count 2 and withdraw IDs until the final detail arrives.

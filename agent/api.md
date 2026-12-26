@@ -1,4 +1,4 @@
-# Source map · @fjell/sync 0.1.0
+# Source map · @fjell/sync 0.2.0
 
 Resolve `@fjell/sync` in the consuming workspace. Check the exact export map, declarations and ESM entry point before generating an import.
 
@@ -29,3 +29,7 @@ The [reference file](https://github.com/fjellgrunn/sync/blob/df4181e4dbfc80c2eb1
 Revoke the grant before delivery or advance the authoritative revision. A stale or disallowed change must not overwrite the newer value.
 
 [Run the source checks](verify.md) · [Plan an integration](use.md)
+
+## Build 84 consumer
+
+See the [scoped read playbook](../docs/failed-tests.md) for the independent `failedTests` and `frontier` functions. Only combine authenticated disjoint partitions. Run `node examples/cut.mjs < fixtures/build84.jsonl` after building. The fourth answer must retain count 2 and withdraw IDs until the final detail arrives.

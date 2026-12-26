@@ -1,4 +1,4 @@
-# Verify @fjell/sync 0.1.0
+# Verify @fjell/sync 0.2.0
 
 ## Reproduce from source
 
@@ -31,3 +31,7 @@ Show operation IDs, base and result revisions, and the number of committed effec
 Record the revision, runtime, command, exit status and skipped services. Separate the observed baseline, the observed application result and what remains unverified. Stop when the version or surface differs from the one reviewed. Request an updated source reference before proceeding.
 
 [Integration](use.md) · [Machine contract](../FJELL_AGENT.json)
+
+## Build 84 consumer
+
+See the [scoped read playbook](../docs/failed-tests.md) for the independent `failedTests` and `frontier` functions. Only combine authenticated disjoint partitions. Run `node examples/cut.mjs < fixtures/build84.jsonl` after building. The fourth answer must retain count 2 and withdraw IDs until the final detail arrives.

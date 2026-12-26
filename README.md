@@ -11,7 +11,12 @@ A server rechecks the grant, chooses the revision, rejects stale changes and
 remembers the outcome of each operation. The same [offline sequence](fixtures/offline.json)
 is tested in all three languages.
 
-**Source release 0.1.0** · [Specification](https://github.com/fjellgrunn/specification) · [Conformance](https://github.com/fjellgrunn/conformance) · [Playbook](docs/playbooks.md) · [Agent guide](AGENTS.md) · [Rust](https://github.com/fjellgrunn/rust-sync) · [Python](https://github.com/fjellgrunn/python-sync)
+**Source edition 0.2.0** · [Specification](https://github.com/fjellgrunn/specification) · [Conformance](https://github.com/fjellgrunn/conformance) · [Playbook](docs/playbooks.md) · [Agent guide](AGENTS.md) · [Rust](https://github.com/fjellgrunn/rust-sync) · [Python](https://github.com/fjellgrunn/python-sync)
+
+
+## Build 84 consumer
+
+See the [scoped read playbook](docs/failed-tests.md) for the independent `failedTests` and `frontier` functions. Only combine authenticated disjoint partitions. Run `node examples/cut.mjs < fixtures/build84.jsonl` after building. The fourth answer must retain count 2 and withdraw IDs until the final detail arrives.
 
 ## Run locally
 
