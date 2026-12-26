@@ -1,8 +1,8 @@
-# Verify @fjell/sync 0.1.0
+# Verify @fjell/sync 0.2.0
 
 ## Reproduce from source
 
-[Baseline 0.1.0 at df4181e4dbfc](https://github.com/fjellgrunn/sync/tree/df4181e4dbfc80c2eb192cc0e66774dade368020) · [Evidence file](https://github.com/fjellgrunn/sync/blob/df4181e4dbfc80c2eb192cc0e66774dade368020/tests/reconcile.test.mjs)
+[Baseline 0.2.0 at d539e65c65d8](https://github.com/fjellgrunn/sync/tree/d539e65c65d823cfba84e0256b13121c1e1523e4) · [Evidence file](https://github.com/fjellgrunn/sync/blob/d539e65c65d823cfba84e0256b13121c1e1523e4/tests/reconcile.test.mjs)
 
 Run source checks only from a clean, trusted checkout. An installed package may omit the test suite. Read the test file, fixtures, hooks and service requirements before running any commands. Installation may download dependencies and execute project build steps.
 
@@ -31,3 +31,7 @@ Show operation IDs, base and result revisions, and the number of committed effec
 Record the revision, runtime, command, exit status and skipped services. Separate the observed baseline, the observed application result and what remains unverified. Stop when the version or surface differs from the one reviewed. Request an updated source reference before proceeding.
 
 [Integration](use.md) · [Machine contract](../FJELL_AGENT.json)
+
+## Build 84 consumer
+
+See the [scoped read playbook](../docs/failed-tests.md) for the independent `failedTests` and `frontier` functions. Only combine authenticated disjoint partitions. Run `node examples/cut.mjs < fixtures/build84.jsonl` after building. The fourth answer must retain count 2 and withdraw IDs until the final detail arrives.

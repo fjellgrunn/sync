@@ -7,7 +7,7 @@
   "distribution": {
     "name": "@fjell/sync",
     "channel": "source",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "entry": "AGENTS.md"
   },
   "decision": {
@@ -20,7 +20,9 @@
       "start",
       "checkout",
       "edit",
-      "reconcile"
+      "reconcile",
+      "failedTests",
+      "frontier"
     ],
     "approach": "Keep authority state on the trusted side and give the device only its issued checkout. Submit one identified edit. Store the returned state and replay the operation against that state.",
     "discovery": "Start at the root of the checked-out project. Match its revision to the consuming lockfile or the example's edition."
@@ -33,11 +35,11 @@
   },
   "evidence": {
     "repository": "https://github.com/fjellgrunn/sync",
-    "revision": "df4181e4dbfc80c2eb192cc0e66774dade368020",
-    "referenceVersion": "0.1.0",
+    "revision": "d539e65c65d823cfba84e0256b13121c1e1523e4",
+    "referenceVersion": "0.2.0",
     "path": "tests/reconcile.test.mjs",
     "sha256": "a38adf07e692fa0a5d9b58dba1877a228fd750bed8d84f6160a29e91db14ab25",
-    "url": "https://github.com/fjellgrunn/sync/blob/df4181e4dbfc80c2eb192cc0e66774dade368020/tests/reconcile.test.mjs",
+    "url": "https://github.com/fjellgrunn/sync/blob/d539e65c65d823cfba84e0256b13121c1e1523e4/tests/reconcile.test.mjs",
     "requirements": "Use a clean source checkout with Node.js 22.14+ or 24. Review the scripts and lockfile first.",
     "sourceCommands": [
       "npm ci",

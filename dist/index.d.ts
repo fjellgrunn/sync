@@ -59,4 +59,4 @@ export declare function reconcile(d: Domain, s: State, request: Edit, g: Grant, 
     outcome: Outcome;
     replayed: boolean;
 };
-export {};
+export * from "./cut.js";

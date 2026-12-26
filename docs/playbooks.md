@@ -20,3 +20,7 @@ npm ci && npm test && npm run example && npm pack --dry-run
 Record the revision and versions used. Keep real customer records and connection
 strings out of reports. When the expected behavior changes, add a small failing
 fixture to [Conformance](https://github.com/fjellgrunn/conformance) and name the affected guarantee.
+
+## Build 84 consumer
+
+See the [scoped read playbook](../docs/failed-tests.md) for the independent `failedTests` and `frontier` functions. Only combine authenticated disjoint partitions. Run `node examples/cut.mjs < fixtures/build84.jsonl` after building. The fourth answer must retain count 2 and withdraw IDs until the final detail arrives.
