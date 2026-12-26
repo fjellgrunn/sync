@@ -1,6 +1,6 @@
 /** Local consumer for the fixed, disjoint Build 84 view. Authenticate the
  * owner and select a single authorized scope before calling this reducer. */
-export const shards = ["linux", "mac", "win"] as const;
+export const shards = Object.freeze(["linux", "mac", "win"] as const);
 export type Shard = (typeof shards)[number];
 export type Cut = Record<Shard, number>;
 type Snapshot = {
@@ -65,6 +65,7 @@ export function snapshot(raw: unknown): Snapshot {
       positive(rev) &&
       typeof failed === "number" &&
       Number.isInteger(failed) &&
+      !Object.is(failed, -0) &&
       failed >= 0 &&
       failed <= 3,
   );
@@ -75,7 +76,11 @@ export function snapshot(raw: unknown): Snapshot {
         ids.length === failed &&
         Array.from(ids).every(
           (n, i) =>
-            Number.isInteger(n) && n >= 0 && n < 3 && (!i || n > ids[i - 1]),
+            Number.isInteger(n) &&
+            !Object.is(n, -0) &&
+            n >= 0 &&
+            n < 3 &&
+            (!i || n > ids[i - 1]),
         ),
     );
     result.ids = [...ids];

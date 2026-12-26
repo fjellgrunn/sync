@@ -137,3 +137,11 @@ test("closed, bounded, typed inputs and no aliasing", () => {
   ask(current).ids.linux.pop();
   assert.deepEqual(linux.ids, [1]);
 });
+test("JavaScript consumers cannot change membership or erase an owner", () => {
+  assert.throws(() => sync.shards.pop(), TypeError);
+  assert.deepEqual(sync.frontier([win]), [win]);
+});
+test("negative zero cannot alias a test or count", () => {
+  assert.throws(() => sync.snapshot({ ...win, failed: -0 }), TypeError);
+  assert.throws(() => sync.snapshot({ ...linux, ids: [-0] }), TypeError);
+});

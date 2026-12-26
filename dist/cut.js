@@ -1,6 +1,6 @@
 /** Local consumer for the fixed, disjoint Build 84 view. Authenticate the
  * owner and select a single authorized scope before calling this reducer. */
-export const shards = ["linux", "mac", "win"];
+export const shards = Object.freeze(["linux", "mac", "win"]);
 function check(ok) {
     if (!ok)
         throw new TypeError("invalid");
@@ -40,13 +40,18 @@ export function snapshot(raw) {
         positive(rev) &&
         typeof failed === "number" &&
         Number.isInteger(failed) &&
+        !Object.is(failed, -0) &&
         failed >= 0 &&
         failed <= 3);
     const result = { view, build, shard, rev, total, failed };
     if (detailed) {
         check(Array.isArray(ids) &&
             ids.length === failed &&
-            Array.from(ids).every((n, i) => Number.isInteger(n) && n >= 0 && n < 3 && (!i || n > ids[i - 1])));
+            Array.from(ids).every((n, i) => Number.isInteger(n) &&
+                !Object.is(n, -0) &&
+                n >= 0 &&
+                n < 3 &&
+                (!i || n > ids[i - 1])));
         result.ids = [...ids];
     }
     return result;
