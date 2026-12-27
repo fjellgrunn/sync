@@ -1,20 +1,30 @@
-[![Fjell Sync · TypeScript. Reconcile offline changes.](https://raw.githubusercontent.com/fjellgrunn/.github/852d51c72c2be6148576036a765d66b113c54f45/art/sync.jpg)](https://getfjell.com/sync.html?language=typescript)
+# @fjell/sync · TypeScript
 
-[Field guide](https://getfjell.com/sync.html?language=typescript) · [Diagram](https://getfjell.com/diagrams.html?language=typescript#flow-sync) · [Connections](https://getfjell.com/architecture.html?language=typescript#part-sync) · [Playbook](https://github.com/fjellgrunn/sync/blob/df4181e4dbfc80c2eb192cc0e66774dade368020/docs/playbooks.md) · [For agents](https://getfjell.com/agents.html)
+Reconciles changes submitted against a base revision. Checks the write grant and returns the recorded outcome for a repeated request.
 
-# Fjell Sync · TypeScript
+[Source release 0.2.0](https://github.com/fjellgrunn/sync/tree/2f22fc32a3efea0cecf28b435beabc3c35fe979c) · [Tests](tests) · [Integration checks](docs/playbooks.md)
 
-> Reconcile offline edits. Replay a successful change once, then submit a competing change at the old revision.
+## Reconcile two edits
 
-Let a disconnected device edit a projection without replacing a full record.
-A server rechecks the grant, chooses the revision, rejects stale changes and
-remembers the outcome of each operation. The same [offline sequence](fixtures/offline.json)
-is tested in all three languages.
+Two clients read the same revision. Accept a permitted change from one client and replay it with its original operation ID. The revision should advance once. Check the other client’s older revision before applying its patch.
+
+**Public API** · `start`, `checkout`, `edit`, `reconcile`
+
+## Install in an application
+
+Use Node.js 22.14+ or 24 with npm. Install this source archive in your application and commit the lockfile.
+
+```sh
+npm install --save-exact @fjell/sync@https://codeload.github.com/fjellgrunn/sync/tar.gz/2f22fc32a3efea0cecf28b435beabc3c35fe979c
+```
+
+This command installs `0.2.0`. The [portable comparison](https://getfjell.com/sync.html?language=typescript) also covers the original [`0.1.0` release](https://github.com/fjellgrunn/sync/tree/df4181e4dbfc80c2eb192cc0e66774dade368020). Its examples use the earlier dependency set.
+
+[API reference](https://getfjell.com/sync.html?language=typescript) · [Diagram](https://getfjell.com/diagrams.html?language=typescript#flow-sync) · [Dependencies](https://getfjell.com/architecture.html?language=typescript#part-sync)
 
 **Source edition 0.2.0** · [Specification](https://github.com/fjellgrunn/specification) · [Conformance](https://github.com/fjellgrunn/conformance) · [Playbook](docs/playbooks.md) · [Agent guide](AGENTS.md) · [Rust](https://github.com/fjellgrunn/rust-sync) · [Python](https://github.com/fjellgrunn/python-sync)
 
-
-## Build 84 consumer
+## Count failures across independent partitions
 
 See the [scoped read playbook](docs/failed-tests.md) for the independent `failedTests` and `frontier` functions. Only combine authenticated disjoint partitions. Run `node examples/cut.mjs < fixtures/build84.jsonl` after building. The fourth answer must retain count 2 and withdraw IDs until the final detail arrives.
 
@@ -84,7 +94,5 @@ is assumed. Design retention and migration before deploying a durable service.
 
 [SQLite authority](https://github.com/fjellgrunn/python-sync/blob/main/src/fjell_sync/sqlite.py)
 shows the transaction boundary, including a durable reply on reconnect.
-
-
 
 The synthetic Cup and Ledger records are adapted from [example-team](https://github.com/fjellgrunn/example-team/tree/785acd728d555d5a5e91841f5bb22b3ba64e72cc/fixtures) under Apache-2.0.

@@ -1,6 +1,6 @@
 # A scoped, disjoint failure count
 
-Version 0.2.0 adds an opt-in Build 84 consumer to the existing offline-edit API.
+Version 0.2.0 adds a reader that counts failures from disjoint owner snapshots. The Build 84 fixture exercises the reader.
 It exercises a local adapter for fjell-adaptive-v1/read-1. It does not redefine
 the shared read contract. Keep each invocation inside one authorized view,
 tenant, policy, ordered typed parent path, schema and principal. Reject partial
@@ -43,9 +43,7 @@ checking grants. Never forward just the winning-looking detail. A later
 complete owner snapshot supersedes a dispute. Inputs are limited to 256
 snapshots per call. Fold larger sets through the frontier in bounded batches.
 No tombstone, authorization, transport or durable storage is implicit here.
-Do not sum overlapping rosters. Deduplicate full independent player keys
-after authorization and join the authoritative registration and decision
-sets before counting. See the roster example in example-rust-react.
+For overlapping partitions, authorize each source, deduplicate the complete record keys and join the authoritative records before counting. Adding each partition’s total would count some records twice.
 
 ## Migration and recovery
 
